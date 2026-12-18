@@ -1,0 +1,1 @@
+{"name":"logoforge-ai","private":true,"type":"module","dependencies":{"@huggingface/inference":"^3.5.0","@supabase/supabase-js":"^2.58.0","sharp":"^0.33.5","stripe":"^16.12.0"}}

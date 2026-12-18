@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brandora AI — Create your perfect logo with AI</title><meta name="description" content="Generate professional logo concepts with AI and download high-resolution files.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Playfair+Display:wght@700&family=Oswald:wght@600&family=Pacifico&family=Cinzel:wght@700&family=Montserrat:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><div class="wrap"><span class="logo" data-go="home">✦ <span class="app-name grad">Brandora AI</span></span>
+<div class="r"><button class="btn" data-go="pricing">Pricing</button><span class="tag hide" id="creditChip" title="Your credits"></span><button class="btn p" id="nGen">Get started</button><button class="btn hide" id="nDash" data-go="dash">Dashboard</button><button class="btn hide" id="nAdmin" data-go="admin">Admin</button><button class="btn hide" id="nOut">Log out</button><button class="btn" id="nLogin">Log in</button><button class="btn" id="theme" aria-label="Theme">◐</button></div></div></nav>
+
+<main id="v-home"><div class="wrap">
+<div class="hero"><span class="tag">AI-powered logo design · 5 free credits on signup</span><h1 style="margin-top:14px">Create Your Perfect Logo <span class="grad">with AI</span></h1>
+<p class="muted">Describe your business, pick a style, and get multiple professional logo concepts in seconds. Customize colors and typography, then download high-resolution files.</p>
+<button class="btn p" id="hGet">Get Started →</button><div style="margin-top:22px" id="styleTags"></div></div>
+<section class="s"><h2>Live logo examples</h2><div id="showcase" class="grid g4" style="margin-top:14px"></div></section>
+<section class="s"><h2>How it works</h2><div class="grid g3" style="margin-top:14px"><div class="glass"><h3>1. Describe</h3><p class="muted">Business name, industry, style, colors and icon ideas.</p></div><div class="glass"><h3>2. Customize</h3><p class="muted">Compare concepts; edit text, fonts, colors and size.</p></div><div class="glass"><h3>3. Download</h3><p class="muted">Download a clean high-resolution PNG.</p></div></div></section>
+<section class="s" id="pricing"><h2>Pricing</h2><p class="muted">New accounts get 5 free credits. Buy credit packs with one-time USD payments — no subscription. 1 credit = 1 logo concept.</p><div id="plans" class="grid g3" style="margin-top:14px"></div></section>
+<section class="s hide" id="tSec"><h2>What customers say</h2><div id="tests" class="grid g3" style="margin-top:14px"></div></section>
+<section class="s"><h2>FAQ</h2><div style="margin-top:14px">
+<details class="glass"><summary>How does it work?</summary><p class="muted">You describe your brand; a Hugging Face image model creates logo mark concepts; you add and style your business name with live typography.</p></details>
+<details class="glass"><summary>Why is the text added separately?</summary><p class="muted">AI image models often misspell text, so we generate the symbol and render your name as crisp, editable type.</p></details>
+<details class="glass"><summary>How do credits work?</summary><p class="muted">Every new account gets 5 free credits. Each generated logo concept costs 1 credit (failed generations are refunded automatically). Buy more any time with a one-time pack; credits don't expire.</p></details>
+<details class="glass"><summary>Can I use logos commercially?</summary><p class="muted">As described in our Terms. We can't promise trademark exclusivity or registrability, and copyrighted works or brands you don't own are not allowed in prompts. See the <a href="copyright.html">Copyright Policy</a>.</p></details>
+<details class="glass"><summary>Refunds?</summary><p class="muted">Credits are digital and delivered instantly, so all sales are final and refunds are not applicable (failed generations are returned to your balance automatically). Try the 5 free credits first. See the <a href="refund.html">Refund Policy</a>.</p></details></div></section>
+<footer><p><b><span class="app-name">Brandora AI</span></b> — AI-generated logos · One-time credit packs, no subscription · Payments by Stripe</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="acceptable-use.html">Acceptable Use</a><a href="copyright.html">Copyright Policy</a><a href="legal.html">Contact</a><p class="muted" style="margin-top:10px">© <span data-cfg="company"></span> · <span data-cfg="address"></span> · <a data-mail href="#"></a></p></footer>
+</div></main>
+
+<main id="v-gen" class="hide"><div class="wrap layout">
+<div class="glass" style="align-self:start"><h2>Design your logo</h2>
+<label>Business name *</label><input id="f_name" maxlength="60"><label>Industry</label><input id="f_ind" placeholder="e.g. coffee roastery"><label>Describe your logo</label><textarea id="f_desc" rows="3" placeholder="A steaming cup with a mountain silhouette"></textarea>
+<div class="grid g2"><div><label>Colors</label><input id="f_col" placeholder="deep green, gold"></div><div><label>Icon idea</label><input id="f_icon" placeholder="leaf, bean"></div></div>
+<div class="grid g2"><div><label>Style</label><select id="f_style"></select></div><div><label>Typography</label><select id="f_typo"><option>Modern</option><option>Elegant</option><option>Bold</option><option>Script</option><option>Classic</option></select></div></div>
+<div class="grid g2"><div><label>Variations</label><select id="f_count"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div><div><label>Cost</label><input id="f_cost" disabled value="2 credits"></div></div><label>Background</label><select id="f_bg"><option>White</option><option>Light gray</option><option>Dark</option><option>Transparent</option></select>
+<button class="btn p w" id="genBtn" style="margin-top:12px">✦ Generate logos</button><p class="muted" id="quota" style="font-size:12px"></p><p class="err" id="gErr"></p><p class="ok" id="gOk"></p></div>
+<div><div id="skel" class="grid g4 hide"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+<div id="empty" class="glass" style="text-align:center;padding:60px 20px"><h3>Your concepts will appear here</h3><p class="muted">Fill in the form and hit Generate.</p></div>
+<div id="buy" class="glass grid g2 hide" style="margin-bottom:14px"></div><div id="gallery" class="grid g4"></div>
+<div id="cmpRow" class="hide" style="margin-top:14px"><button class="btn" id="cmpBtn">Show side-by-side</button><div id="cmp" class="grid g2 hide" style="margin-top:10px"></div></div>
+<div id="editor" class="glass grid g2 hide" style="margin-top:16px"><canvas id="main"></canvas><div><h3>Customize</h3>
+<label>Business text</label><input id="c_text" maxlength="80"><div class="grid g2"><div><label>Font</label><select id="c_font"><option>Montserrat</option><option>Playfair Display</option><option>Oswald</option><option>Pacifico</option><option>Cinzel</option></select></div><div><label>Text position</label><select id="c_layout"><option value="below">Below icon</option><option value="right">Right of icon</option><option value="none">Icon only</option></select></div></div>
+<div class="grid g3"><div><label>Text color</label><input type="color" id="c_tc"></div><div><label>Background</label><input type="color" id="c_bg"></div><div><label>&nbsp;</label><button class="btn w" id="c_tr">Transparent</button></div></div>
+<div class="grid g2"><div><label>Width <span id="wv"></span>px</label><input type="range" id="c_w" min="400" max="2400" step="100"></div><div><label>Height <span id="hv"></span>px</label><input type="range" id="c_h" min="400" max="2400" step="100"></div></div>
+<label>Text size <span id="sv"></span>×</label><input type="range" id="c_s" min="0.5" max="1.6" step="0.1"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="c_bl" style="width:auto">Blend image background into chosen color</label>
+<div class="row" style="margin-top:12px"><button class="btn" id="bSave">Save</button><button class="btn" id="bDl">Download</button></div>
+</div></div></div></div></main>
+
+<main id="v-dash" class="hide"><div class="wrap" style="padding:24px 16px"><h1>Dashboard</h1><p id="dMsg" class="ok"></p><div id="dStats" class="grid g4" style="margin:16px 0"></div>
+<h3>Recent projects</h3><div id="dProj" class="grid g4" style="margin:10px 0 20px"></div><h3>Recent logos</h3><div id="dBought" class="grid g4" style="margin:10px 0 20px"></div>
+<h3>Purchase history</h3><div class="glass scroll" style="margin:10px 0 20px"><table id="dOrders"></table></div><h3>Download history</h3><div class="glass scroll" style="margin:10px 0 20px"><table id="dDl"></table></div>
+<div class="glass"><h3>Account settings</h3><p class="muted" id="dEmail"></p><div class="row"><button class="btn" id="chPw">Change password</button></div></div></div></main>
+
+<main id="v-admin" class="hide"><div class="wrap" style="padding:24px 16px"><h1>Admin</h1><div class="row" id="aTabs" style="margin:12px 0"></div><p id="aMsg" class="ok"></p><div id="aBody"></div></div></main>
+
+<div class="modal" id="auth"><div class="glass"><h2 id="aTitle">Log in</h2><label>Email</label><input id="a_email" type="email"><div id="a_pwBox"><label>Password</label><input id="a_pw" type="password" minlength="8"></div>
+<p class="muted hide" id="a_terms" style="font-size:12px;margin:8px 0 0">By creating an account you agree to our <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</p><p class="err" id="a_err"></p><p class="ok" id="a_ok"></p><button class="btn p w" id="a_go" style="margin-top:10px">Log in</button>
+<div class="row" style="justify-content:space-between;margin-top:10px;font-size:12px"><a href="#" id="a_sw">Create account</a><a href="#" id="a_fg">Forgot password?</a><a href="#" id="a_x">Close</a></div></div></div>
+<script>
+function showErr(m){var b=document.getElementById("errBar");if(!b){b=document.createElement("div");b.id="errBar";b.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#b91c1c;color:#fff;padding:10px 14px;font:13px/1.4 monospace;z-index:999";(document.body||document.documentElement).appendChild(b)}b.textContent="Error: "+m}
+addEventListener("error",function(e){showErr(e.message||"script failed to load: "+(e.target&&e.target.src))},true);
+addEventListener("unhandledrejection",function(e){showErr(String(e.reason&&e.reason.message||e.reason))});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script><script src="legal.js"></script><script>if(!window.__appLoaded)showErr("app.js did not start. Open the site through the server URL (e.g. http://localhost:3000), and check that public/app.js and public/config.js exist.")</script></body></html>

@@ -1,0 +1,14 @@
+[build]
+  publish = "public"          # static frontend
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp"]
+  included_files = ["api/**"]
+
+# /api/* keeps working exactly like on Vercel
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
